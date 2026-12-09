@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrés Ramírez · Backend Developer</title>
+<meta name="description" content="Andrés Ramírez, desarrollador backend en Bogotá. Python, FastAPI, integraciones con OpenAI y WhatsApp Cloud API, Docker. Preparando AZ-900 y AZ-104.">
+<meta property="og:title" content="Andrés Ramírez · Backend Developer">
+<meta property="og:description" content="Python · FastAPI · OpenAI · WhatsApp Cloud API · Docker · Azure (en preparación)">
+<meta property="og:image" content="img/miniatura.jpg">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307090f'/><text x='32' y='41' font-family='monospace' font-weight='700' font-size='24' fill='%237aa2ff' text-anchor='middle'>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f; --card:#0d111b; --card-2:#121826; --line:#1c2436; --line-2:#26314a;
+  --text:#e8ecf5; --mute:#8b96ad; --dim:#5d6880;
+  --blue:#4f7cff; --blue-2:#7aa2ff; --green:#3ddc84; --amber:#f5b942; --violet:#a78bfa; --red:#ff6b6b;
+  --mono:"JetBrains Mono",ui-monospace,monospace; --head:"Inter Tight",Inter,sans-serif;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.025em;line-height:1.1}
+.mono{font-family:var(--mono)}
+kbd{font-family:var(--mono);font-size:11px;padding:2px 6px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;color:var(--mute)}
+
+/* ---------- barra ---------- */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,15,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.marca{font-family:var(--mono);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.marca b{color:var(--blue-2)}
+.nav-der{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--mute)}
+.nav-der a:hover{color:var(--text)}
+.cmdk{display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:10px;padding:6px 8px 6px 12px;color:var(--mute);font-size:13px;transition:.2s}
+.cmdk:hover{border-color:var(--blue);color:var(--text)}
+
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;padding:28px 0 18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;overflow:hidden;isolation:isolate}
+/* luz que sigue el cursor */
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;z-index:-1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(122,162,255,.55),transparent 45%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card::after{content:"";position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity .3s;
+  background:radial-gradient(500px circle at var(--x,50%) var(--y,50%),rgba(79,124,255,.07),transparent 40%)}
+.bento:hover .card::before,.card:hover::after{opacity:1}
+.tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+
+.c-intro{grid-column:span 8;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:400px;
+  background:radial-gradient(800px 400px at 100% 0%,rgba(79,124,255,.16),transparent 60%),var(--card)}
+.saludo{font-family:var(--mono);color:var(--green);font-size:14px;margin-bottom:16px}
+.saludo .cursor{display:inline-block;width:9px;height:17px;background:var(--green);vertical-align:-3px;animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+.c-intro h1{font-size:clamp(42px,6.2vw,78px);margin-bottom:14px}
+.rol{font-family:var(--mono);font-size:clamp(14px,1.6vw,17px);color:var(--mute)}
+.rol span{color:var(--blue-2)}
+.c-intro p.bio{color:var(--mute);max-width:560px;margin-top:18px;font-size:16.5px}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14.5px;transition:.2s;border:1px solid var(--line-2)}
+.btn.pri{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.pri:hover{background:#fff;transform:translateY(-1px)}
+.btn:not(.pri):hover{border-color:var(--mute)}
+.btn svg{width:16px;height:16px}
+
+.c-estado{grid-column:span 4}
+.reloj{font-family:var(--head);font-size:44px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.reloj small{font-size:16px;color:var(--mute);margin-left:4px}
+.disp{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14px}
+.disp i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.c-estado .sub{color:var(--mute);font-size:13.5px;margin-top:4px}
+
+.c-azure{grid-column:span 4}
+.ruta{display:grid;gap:12px}
+.paso{display:flex;align-items:center;gap:14px}
+.medalla{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;
+  border:1px dashed #2b5ea8;color:#79b8ff;background:rgba(0,120,212,.08)}
+.paso b{display:block;font-size:14.5px}
+.paso small{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+
+.c-term{grid-column:span 7;padding:0;background:#090c14;display:flex;flex-direction:column;min-height:330px}
+.term-barra{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.term-barra i{width:11px;height:11px;border-radius:50%;background:var(--line-2)}
+.term-barra i:nth-child(1){background:#ff5f57}.term-barra i:nth-child(2){background:#febc2e}.term-barra i:nth-child(3){background:#28c840}
+.term-barra span{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.term{flex:1;font-family:var(--mono);font-size:13.5px;padding:16px 18px;overflow-y:auto;max-height:330px;cursor:text}
+.term .l{white-space:pre-wrap;word-break:break-word}
+.term .p{color:var(--green)} .term .d{color:var(--dim)} .term .b{color:var(--blue-2)} .term .a{color:var(--amber)} .term .v{color:var(--violet)}
+.term a{color:var(--blue-2);text-decoration:underline;text-underline-offset:3px}
+.term-in{display:flex;gap:8px}
+.term-in input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--green)}
+.chips-cmd{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 14px}
+.chips-cmd button{font-family:var(--mono);font-size:12px;padding:4px 10px;border:1px solid var(--line-2);border-radius:8px;color:var(--mute)}
+.chips-cmd button:hover{border-color:var(--green);color:var(--green)}
+
+.c-stack{grid-column:span 5}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{font-family:var(--mono);font-size:12.5px;padding:7px 11px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);transition:.2s;cursor:default}
+.stack span:hover{border-color:var(--blue);color:var(--blue-2);transform:translateY(-2px)}
+.stack span[data-n]::after{content:attr(data-n);margin-left:6px;color:var(--dim)}
+.nota{font-size:12.5px;color:var(--dim);margin-top:14px}
+
+.c-proy{grid-column:span 6;min-height:480px;display:grid;grid-template-columns:1fr 200px;gap:18px;cursor:pointer;transition:transform .25s}
+.c-proy:hover{transform:translateY(-3px)}
+.c-proy h2{font-size:28px;margin-bottom:8px}
+.c-proy p{color:var(--mute);font-size:15px}
+.cifras{display:flex;gap:18px;margin:20px 0}
+.cifras div b{display:block;font-family:var(--head);font-size:24px}
+.cifras div small{font-size:12px;color:var(--dim)}
+.mini-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mini-chips span{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:7px;border:1px solid var(--line-2);color:var(--mute)}
+.ver{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--blue-2)}
+.ver svg{transition:transform .2s}
+.c-proy:hover .ver svg{transform:translateX(4px)}
+.estado-proy{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-bottom:12px}
+.estado-proy i{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+
+/* celular */
+.cel{align-self:center;width:200px;aspect-ratio:9/19.5;border-radius:30px;padding:7px;background:#1a1f2c;border:1px solid #2a3145;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 1px #000;position:relative}
+.cel .pantalla{width:100%;height:100%;border-radius:24px;overflow:hidden;position:relative;background:#000}
+.cel img{position:absolute;left:0;right:0;top:26px;width:100%;height:calc(100% - 26px);object-fit:cover;object-position:top;opacity:0;transition:opacity .7s}
+.cel img.on{opacity:1}
+.cel::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:56px;height:16px;border-radius:10px;background:#000;z-index:2}
+.puntos{position:absolute;bottom:-22px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.puntos i{width:6px;height:6px;border-radius:50%;background:var(--line-2);transition:.3s}
+.puntos i.on{background:var(--blue-2);width:18px;border-radius:4px}
+
+.c-contacto{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  background:linear-gradient(120deg,rgba(79,124,255,.14),transparent 55%),var(--card)}
+.c-contacto h2{font-size:clamp(26px,3.4vw,38px)}
+.c-contacto p{color:var(--mute);margin-top:6px}
+.pend{opacity:.45;pointer-events:none;position:relative}
+.pend::after{content:"falta";position:absolute;top:-8px;right:-6px;font-family:var(--mono);font-size:9.5px;background:var(--amber);color:#000;border-radius:5px;padding:0 5px}
+
+/* ---------- casos de estudio ---------- */
+.caso{padding:90px 0 40px;border-top:1px solid var(--line);margin-top:60px}
+.caso-cab{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;margin-bottom:40px}
+.num{font-family:var(--mono);color:var(--blue-2);font-size:13px;margin-bottom:12px}
+.caso h2{font-size:clamp(34px,5vw,56px)}
+.caso .lead{color:var(--mute);font-size:18px;max-width:700px;margin-top:14px}
+.caso-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.caso-grid .card h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.caso-grid .card h3 span{font-family:var(--mono);font-size:11px;color:var(--dim);font-weight:400}
+.caso-grid .card p,.caso-grid .card li{color:var(--mute);font-size:14.5px}
+.caso-grid ul{list-style:none;display:grid;gap:8px}
+.caso-grid li{padding-left:16px;position:relative}
+.caso-grid li::before{content:"›";position:absolute;left:0;color:var(--blue-2);font-family:var(--mono)}
+.decisiones{grid-column:span 2}
+.decisiones ul{grid-template-columns:1fr 1fr;gap:12px 24px}
+.decisiones li b{color:var(--text);font-weight:600}
+
+/* arquitectura */
+.arq{padding:28px}
+.arq-flujo{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:center;margin-top:8px}
+.nodo{border:1px solid var(--line-2);background:var(--card-2);border-radius:14px;padding:14px;text-align:center;position:relative;transition:.25s}
+.nodo b{display:block;font-size:14px}
+.nodo small{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.nodo.core{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,124,255,.12)}
+.nodo:hover,.nodo.lit{border-color:var(--blue-2);transform:translateY(-2px)}
+.col{display:grid;gap:10px}
+.flecha{height:2px;background:linear-gradient(90deg,var(--line-2),var(--blue));position:relative;margin:0 6px;overflow:hidden}
+.flecha::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,#fff,transparent);animation:dato 2.2s linear infinite}
+@keyframes dato{to{left:100%}}
+.arq-fila{display:grid;grid-template-columns:1fr 40px 1fr 40px 1.2fr 40px 1fr;align-items:center}
+.arq-leyenda{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:18px}
+
+/* galería */
+.galeria{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.galeria figure{flex:none;scroll-snap-align:start;cursor:zoom-in}
+.galeria img{height:420px;width:auto;border-radius:16px;border:1px solid var(--line);transition:.25s}
+.galeria img:hover{border-color:var(--blue-2);transform:translateY(-3px)}
+.galeria figcaption{font-size:12.5px;color:var(--dim);margin-top:8px;font-family:var(--mono)}
+.resultado{display:flex;gap:14px;align-items:flex-start;margin-top:14px}
+.resultado .card{flex:1}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,4,8,.92);display:none;place-items:center;padding:30px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:90vh;max-width:92vw;border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+
+/* paleta ⌘K */
+.pal-fondo{position:fixed;inset:0;z-index:90;background:rgba(3,4,8,.6);backdrop-filter:blur(4px);display:none;justify-content:center;align-items:flex-start;padding-top:14vh}
+.pal-fondo.on{display:flex}
+.pal{width:min(560px,92vw);background:#0f1420;border:1px solid var(--line-2);border-radius:16px;box-shadow:0 40px 100px rgba(0,0,0,.6);overflow:hidden;animation:sube .18s ease-out}
+@keyframes sube{from{transform:translateY(8px);opacity:0}}
+.pal input{width:100%;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.pal ul{list-style:none;max-height:340px;overflow:auto;padding:8px}
+.pal li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:14.5px;cursor:pointer;color:var(--mute)}
+.pal li.sel{background:var(--card-2);color:var(--text)}
+.pal li .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--line);font-size:13px}
+.pal li small{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.pal .grupo{font-family:var(--mono);font-size:11px;color:var(--dim);padding:10px 12px 4px;text-transform:uppercase;letter-spacing:.06em}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:60px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* aparición al bajar */
+.rev{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rev.vis{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .c-intro,.c-term,.c-stack,.c-proy{grid-column:span 12}
+  .c-estado,.c-azure{grid-column:span 6}
+  .caso-grid{grid-template-columns:1fr}.decisiones{grid-column:auto}.decisiones ul{grid-template-columns:1fr}
+  .arq-fila{grid-template-columns:1fr;gap:10px}.arq-fila .flecha{height:20px;width:2px;margin:0 auto;background:linear-gradient(var(--line-2),var(--blue))}
+}
+@media (max-width:640px){
+  .nav-der a{display:none}
+  .c-estado,.c-azure{grid-column:span 12}
+  .c-proy{grid-template-columns:1fr;min-height:0}.c-proy .cel{margin:10px auto 26px}
+  .c-intro{min-height:0}
+  .galeria img{height:340px}
+  .caso-cab{grid-template-columns:1fr}
+  .resultado{flex-direction:column}.resultado .card{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="marca"><b>&gt;_</b>andres.ramirez</a>
+    <div class="nav-der">
+      <a href="#comparador">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+      <button class="cmdk" id="abrirPal" aria-label="Abrir paleta de comandos">Buscar <kbd>⌘K</kbd></button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- ================= BENTO ================= -->
+  <section class="bento" id="inicio">
+
+    <article class="card c-intro">
+      <div>
+        <div class="saludo">~/andres $ whoami<span class="cursor"></span></div>
+        <h1>Andrés Ramírez</h1>
+        <div class="rol">Backend Developer · <span>Python</span> · <span>FastAPI</span> · <span>Cloud</span></div>
+        <p class="bio">Construyo backends y las integraciones que los rodean: <b>APIs de IA</b>, <b>WhatsApp Cloud API</b> y <b>Google</b>. Desarrollé y puse en producción dos productos completos, desde el código hasta el servidor. Ahora estoy preparando las certificaciones de Microsoft Azure.</p>
+      </div>
+      <div class="acciones">
+        <a class="btn pri" href="#comparador">Ver proyectos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="https://github.com/Andres-Sachica" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+        <button class="btn" data-accion="paleta"><kbd>⌘K</kbd> Explorar</button>
+      </div>
+    </article>
+
+    <article class="card c-estado">
+      <div class="tag"><i></i>Bogotá, Colombia · UTC−5</div>
+      <div class="reloj" id="reloj">--:--<small></small></div>
+      <div class="disp"><i></i>Abierto a oportunidades</div>
+      <div class="sub">Backend · integraciones · cloud</div>
+    </article>
+
+    <article class="card c-azure">
+      <div class="tag"><i style="background:#0078d4"></i>Ruta Microsoft Azure</div>
+      <div class="ruta">
+        <div class="paso"><div class="medalla">AZ-900</div><div><b>Azure Fundamentals</b><small>● en preparación</small></div></div>
+        <div class="paso"><div class="medalla">AZ-104</div><div><b>Azure Administrator</b><small>● en preparación</small></div></div>
+      </div>
+    </article>
+
+    <article class="card c-term" id="terminal">
+      <div class="term-barra"><i></i><i></i><i></i><span>andres@portafolio: ~</span></div>
+      <div class="term" id="term">
+        <div id="termOut"></div>
+        <div class="term-in"><span class="p">~ $</span><input id="termIn" autocomplete="off" spellcheck="false" aria-label="Escribe un comando"></div>
+      </div>
+      <div class="chips-cmd">
+        <button data-cmd="help">help</button><button data-cmd="proyectos">proyectos</button><button data-cmd="stack">stack</button>
+        <button data-cmd="azure">azure</button><button data-cmd="contacto">contacto</button>
+      </div>
+    </article>
+
+    <article class="card c-stack">
+      <div class="tag"><i></i>Stack que he usado en producción</div>
+      <div class="stack">
+        <span>Python</span><span>FastAPI</span><span>Pydantic</span><span>SQLite</span><span>Redis</span><span>pytest</span>
+        <span>OpenAI API</span><span>WhatsApp Cloud API</span><span>Google Calendar API</span><span>Web Push</span>
+        <span>Docker</span><span>Caddy</span><span>Linux</span><span>Git</span><span>JavaScript</span><span>HTML / CSS</span><span>PWA</span>
+      </div>
+      <p class="nota">Aprendiendo ahora: Microsoft Azure (cómputo, redes, identidades y almacenamiento).</p>
+    </article>
+
+    <article class="card c-proy" data-ir="#comparador" tabindex="0">
+      <div>
+        <div class="estado-proy"><i></i>01 · estuvo en producción, hoy pausado</div>
+        <h2>Comparador de Turnos</h2>
+        <p>Para el personal de salud que trabaja en dos lugares: la IA lee los dos cuadros de turno, la app los junta, detecta los cruces y manda un recordatorio por WhatsApp la noche anterior.</p>
+        <div class="cifras">
+          <div><b>23</b><small>pruebas automáticas</small></div>
+          <div><b>3</b><small>APIs externas</small></div>
+          <div><b>PWA</b><small>se instala en el celular</small></div>
+        </div>
+        <div class="mini-chips"><span>FastAPI</span><span>SQLite</span><span>OpenAI</span><span>WhatsApp</span><span>Docker</span></div>
+        <div class="ver">Ver caso de estudio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="cel" data-carrusel>
+        <div class="pantalla">
+          <img class="on" src="img/m_cuadro.jpg" alt="Agenda con el próximo turno">
+          <img src="img/m_mes.jpg" alt="Calendario del mes con turnos de dos lugares">
+          <img src="img/m_resumen.jpg" alt="Resumen: horas, noches, festivos y cruces">
+          <img src="img/m_cambios.jpg" alt="Cruces del mes y cambios de turno">
+        </div>
+        <div class="puntos"></div>
+      </div>
+    </article>
+
+    <article class="card c-proy" data-ir="#bot" tabindex="0">
+      <div>
+        <div class="estado-proy"><i></i>02 · estuvo en producción, hoy plantilla</div>
+        <h2>Bot de citas por WhatsApp</h2>
+        <p>Asistente para barberías: agenda citas con botones (servicio → barbero → día → hora) sobre Google Calendar, responde con IA y cada barbero tiene su propio panel.</p>
+        <div class="cifras">
+          <div><b>100+</b><small>pruebas automáticas</small></div>
+          <div><b>HMAC</b><small>firma del webhook</small></div>
+          <div><b>Roles</b><small>dueño y barberos</small></div>
+        </div>
+        <div class="mini-chips"><span>FastAPI</span><span>Redis</span><span>Google Calendar</span><span>WhatsApp</span><span>OpenAI</span></div>
+        <div class="ver">Ver caso de estudio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="cel" data-carrusel>
+        <div class="pantalla">
+          <img class="on" src="img/bot_chat.jpg" alt="Cita confirmada en el chat de WhatsApp">
+          <img src="img/bot_panel_m.jpg" alt="Agenda del barbero en el panel">
+        </div>
+        <div class="puntos"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= CASO 1 ================= -->
+  <section class="caso" id="comparador">
+    <div class="caso-cab rev">
+      <div>
+        <div class="num">// caso de estudio 01</div>
+        <h2>Comparador de Turnos</h2>
+        <p class="lead">Un profesional de la salud que trabaja en dos lugares recibe dos cuadros de turno distintos, en foto o en PDF, y tiene que cruzarlos a mano para saber cuántas horas trabaja, cuántas noches le tocan y si dos turnos se pisan.</p>
+      </div>
+    </div>
+
+    <div class="caso-grid rev">
+      <div class="card">
+        <h3>Qué construí <span>scope</span></h3>
+        <ul>
+          <li>La IA lee el cuadro desde una foto o un PDF</li>
+          <li>Junta los dos lugares en un solo calendario</li>
+          <li>Cuenta horas, noches, festivos de Colombia y cruces</li>
+          <li>Registra los cambios de turno y su devolución</li>
+          <li>Manda un recordatorio por WhatsApp la noche anterior</li>
+          <li>Panel de administración: accesos, planes, pagos y estadísticas</li>
+        </ul>
+      </div>
+      <div class="card decisiones">
+        <h3>Decisiones técnicas <span>por qué así</span></h3>
+        <ul>
+          <li><b>IA con revisión humana.</b> El modelo solo lee la fila de la persona y la leyenda, con salida en esquema estricto. Antes de guardar, la app muestra lo que leyó y marca en amarillo las casillas dudosas.</li>
+          <li><b>Lógica pura y probada.</b> Festivos de Colombia para cualquier año, noches y cruces en un módulo sin interfaz.</li>
+          <li><b>Sincronización entre dispositivos.</b> Cada estado lleva un número de versión: si dos equipos guardan a la vez, gana el primero y el otro se actualiza.</li>
+          <li><b>Seguridad y costos.</b> Los PIN se guardan solo como huella HMAC. Hay un límite de lecturas con IA por usuario y por día.</li>
+          <li><b>Recordatorios confiables.</b> Un proceso revisa cada 30 s, envía una plantilla aprobada por Meta y deja registrado cada envío.</li>
+          <li><b>Despliegue.</b> Contenedor Docker con sistema de archivos de solo lectura, detrás de Caddy con HTTPS automático.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card arq rev">
+      <div class="tag"><i></i>Arquitectura · pasa el cursor por los componentes</div>
+      <div class="arq-fila">
+        <div class="nodo" data-nodo="Navegador"><b>Navegador / PWA</b><small>HTML · CSS · JS</small></div>
+        <div class="flecha"></div>
+        <div class="nodo"><b>Caddy</b><small>HTTPS automático</small></div>
+        <div class="flecha"></div>
+        <div class="nodo core"><b>FastAPI</b><small>Docker · solo lectura</small></div>
+        <div class="flecha"></div>
+        <div class="col">
+          <div class="nodo"><b>SQLite</b><small>usuarios · turnos · envíos</small></div>
+          <div class="nodo"><b>OpenAI</b><small>lectura de cuadros</small></div>
+          <div class="nodo"><b>WhatsApp Cloud</b><small>recordatorios</small></div>
+          <div class="nodo"><b>Web Push</b><small>avisos al admin</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev" style="margin-top:28px">
+      <div class="tag"><i></i>Capturas reales · datos de prueba · toca para ampliar</div>
+      <div class="galeria">
+        <figure><img src="img/m_cuadro.jpg" alt="Agenda"><figcaption>Agenda y próximo turno</figcaption></figure>
+        <figure><img src="img/m_mes.jpg" alt="Mes"><figcaption>Mes con dos lugares</figcaption></figure>
+        <figure><img src="img/m_resumen.jpg" alt="Resumen"><figcaption>Horas, noches, festivos</figcaption></figure>
+        <figure><img src="img/m_cambios.jpg" alt="Cruces"><figcaption>Cruce resuelto con un cambio</figcaption></figure>
+        <figure><img src="img/pc_mes.jpg" alt="Versión de escritorio"><figcaption>Versión de escritorio</figcaption></figure>
+        <figure><img src="img/miniatura.jpg" alt="Recordatorio de WhatsApp"><figcaption>Recordatorio por WhatsApp</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="resultado rev">
+      <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Resultado</h3>
+        <p style="color:var(--mute);font-size:14.5px">Estuvo en producción entre noviembre y diciembre de 2026 con usuarios reales y planes de pago. Hoy está pausado para no pagar servidor; el código y un respaldo de los datos se conservan.</p></div>
+      <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Qué aprendí</h3>
+        <p style="color:var(--mute);font-size:14.5px">Con IA en producción, lo difícil no es la llamada al modelo sino diseñar para cuando se equivoca: revisión humana, límites de uso y costos visibles.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= CASO 2 ================= -->
+  <section class="caso" id="bot">
+    <div class="caso-cab rev">
+      <div>
+        <div class="num">// caso de estudio 02</div>
+        <h2>Bot de citas por WhatsApp</h2>
+        <p class="lead">Las barberías agendan por WhatsApp a mano: responden una y otra vez las mismas preguntas de precios, se les cruzan los horarios y los clientes olvidan la cita.</p>
+      </div>
+    </div>
+
+    <div class="caso-grid rev">
+      <div class="card">
+        <h3>Qué construí <span>scope</span></h3>
+        <ul>
+          <li>Agenda con botones y listas interactivas de WhatsApp</li>
+          <li>Un calendario de Google por barbero</li>
+          <li>Respuestas con IA a preguntas libres</li>
+          <li>Paso a una persona cuando el cliente lo pide</li>
+          <li>Recordatorio una hora antes de la cita</li>
+          <li>Panel web por barbero, con rol de dueño</li>
+        </ul>
+      </div>
+      <div class="card decisiones">
+        <h3>Decisiones técnicas <span>por qué así</span></h3>
+        <ul>
+          <li><b>Webhook verificado.</b> Cada mensaje de Meta se valida con su firma HMAC-SHA256 antes de procesarlo.</li>
+          <li><b>Privacidad y abuso.</b> Los números se guardan como hash, con límites de mensajes por minuto y por día.</li>
+          <li><b>Calendarios sin fricción.</b> Una cuenta de servicio crea el calendario de cada barbero, sin pedirle su correo.</li>
+          <li><b>Permisos por rol.</b> Cada barbero ve solo su agenda y sus chats; el dueño, además, administra el equipo.</li>
+          <li><b>Simulador local.</b> WhatsApp falso con Redis y Calendar en memoria, para probar todo sin Meta.</li>
+          <li><b>Más de 100 pruebas</b> con pytest: flujo de conversación, agenda, webhook y panel.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card arq rev">
+      <div class="tag"><i></i>Arquitectura</div>
+      <div class="arq-fila">
+        <div class="nodo"><b>Cliente</b><small>WhatsApp</small></div>
+        <div class="flecha"></div>
+        <div class="nodo"><b>Meta Cloud API</b><small>webhook firmado</small></div>
+        <div class="flecha"></div>
+        <div class="nodo core"><b>FastAPI</b><small>flujo · panel · recordatorios</small></div>
+        <div class="flecha"></div>
+        <div class="col">
+          <div class="nodo"><b>Redis</b><small>conversaciones · límites</small></div>
+          <div class="nodo"><b>Google Calendar</b><small>agenda por barbero</small></div>
+          <div class="nodo"><b>OpenAI</b><small>preguntas libres</small></div>
+          <div class="nodo"><b>Panel web</b><small>barberos y dueño</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev" style="margin-top:28px">
+      <div class="tag"><i></i>Capturas reales del simulador · toca para ampliar</div>
+      <div class="galeria">
+        <figure><img src="img/bot_chat.jpg" alt="Chat con cita confirmada"><figcaption>Cita confirmada por chat</figcaption></figure>
+        <figure><img src="img/bot_panel_m.jpg" alt="Agenda del barbero"><figcaption>Agenda del barbero (celular)</figcaption></figure>
+        <figure><img src="img/bot_panel.jpg" alt="Panel en escritorio"><figcaption>Panel en escritorio</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="resultado rev">
+      <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Resultado</h3>
+        <p style="color:var(--mute);font-size:14.5px">Estuvo en producción entre octubre y noviembre de 2026 con un número de WhatsApp real. Hoy es una plantilla genérica que se adapta a cualquier barbería.</p></div>
+      <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Qué aprendí</h3>
+        <p style="color:var(--mute);font-size:14.5px">Un buen flujo con botones resuelve la mayoría de los casos de forma predecible y barata. La IA rinde más como respaldo para lo que no cabe en un botón.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACTO ================= -->
+  <section class="bento" id="contacto" style="margin-top:40px">
+    <article class="card c-contacto rev">
+      <div>
+        <h2>¿Buscas un backend developer?</h2>
+        <p>Escríbeme por el medio que prefieras.</p>
+      </div>
+      <div class="acciones" style="margin-top:0">
+        <a class="btn pri" href="https://wa.me/573233137404?text=Hola%20Andr%C3%A9s%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn pend" href="#" title="Falta tu correo">Correo</a>
+        <a class="btn pend" href="#" title="Falta tu LinkedIn">LinkedIn</a>
+        <a class="btn" href="https://github.com/Andres-Sachica" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="anio"></span> Andrés Ramírez · Bogotá</span>
+    <span class="mono">HTML, CSS y JS · sin frameworks · <kbd>⌘K</kbd></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<div class="pal-fondo" id="palFondo">
+  <div class="pal" role="dialog" aria-label="Paleta de comandos">
+    <input id="palIn" placeholder="¿A dónde quieres ir?" autocomplete="off">
+    <ul id="palLista"></ul>
+  </div>
+</div>
+
+<script>
+/* ===== datos de contacto (llenar cuando estén) ===== */
+const CONTACTO = {
+  whatsapp: "https://wa.me/573233137404?text=Hola%20Andr%C3%A9s%2C%20vi%20tu%20portafolio",
+  github: "https://github.com/Andres-Sachica",
+  correo: "",      // pendiente
+  linkedin: ""     // pendiente
+};
+
+document.getElementById("anio").textContent = new Date().getFullYear();
+
+/* ===== reloj Bogotá ===== */
+const reloj = document.getElementById("reloj");
+function tic(){
+  const f = new Intl.DateTimeFormat("es-CO",{timeZone:"America/Bogota",hour:"numeric",minute:"2-digit",hour12:true}).formatToParts(new Date());
+  const h = f.find(p=>p.type==="hour").value, m = f.find(p=>p.type==="minute").value, ap = f.find(p=>p.type==="dayPeriod")?.value || "";
+  reloj.innerHTML = `${h}:${m}<small>${ap.replace(/\s/g," ")}</small>`;
+}
+tic(); setInterval(tic, 10000);
+
+/* ===== luz que sigue el cursor ===== */
+document.querySelectorAll(".card").forEach(c=>{
+  c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")});
+});
+document.querySelector(".bento").addEventListener("pointermove",e=>{
+  document.querySelectorAll(".bento .card").forEach(c=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")});
+});
+
+/* ===== carrusel de celulares ===== */
+document.querySelectorAll("[data-carrusel]").forEach(cel=>{
+  const imgs=[...cel.querySelectorAll("img")], pts=cel.querySelector(".puntos"); let i=0;
+  imgs.forEach((_,k)=>{const d=document.createElement("i"); if(!k) d.className="on"; pts.appendChild(d)});
+  const ir=k=>{imgs[i].classList.remove("on");pts.children[i].classList.remove("on");i=k;imgs[i].classList.add("on");pts.children[i].classList.add("on")};
+  let t=setInterval(()=>ir((i+1)%imgs.length),2800);
+  cel.addEventListener("pointerenter",()=>clearInterval(t));
+  cel.addEventListener("pointerleave",()=>t=setInterval(()=>ir((i+1)%imgs.length),2800));
+});
+document.querySelectorAll("[data-ir]").forEach(c=>{
+  const go=()=>document.querySelector(c.dataset.ir).scrollIntoView({behavior:"smooth"});
+  c.addEventListener("click",go); c.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+});
+
+/* ===== lightbox ===== */
+const lb=document.getElementById("lb");
+document.querySelectorAll(".galeria img").forEach(im=>im.addEventListener("click",()=>{lb.querySelector("img").src=im.src;lb.classList.add("on")}));
+lb.addEventListener("click",()=>lb.classList.remove("on"));
+
+/* ===== aparición al bajar ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rev").forEach(el=>io.observe(el));
+
+/* ===== terminal ===== */
+const out=document.getElementById("termOut"), tin=document.getElementById("termIn"), term=document.getElementById("term");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const linea=(html,cls="")=>{const d=document.createElement("div");d.className="l "+cls;d.innerHTML=html;out.appendChild(d);term.scrollTop=term.scrollHeight};
+const CMDS={
+  help:()=>`<span class="d">comandos disponibles:</span>
+  <span class="b">whoami</span>      quién soy
+  <span class="b">proyectos</span>   lo que he construido
+  <span class="b">stack</span>       tecnologías
+  <span class="b">azure</span>       certificaciones
+  <span class="b">contacto</span>    cómo escribirme
+  <span class="b">github</span>      abrir mi GitHub
+  <span class="b">clear</span>       limpiar`,
+  whoami:()=>`Andrés Ramírez · Backend Developer · Bogotá, CO
+<span class="d">Python, FastAPI e integraciones (OpenAI, WhatsApp, Google). Diseño, código, pruebas y despliegue.</span>`,
+  proyectos:()=>`<span class="v">01</span> Comparador de Turnos   <span class="d">FastAPI · SQLite · OpenAI · WhatsApp</span>  <a href="#comparador">ver →</a>
+<span class="v">02</span> Bot de citas WhatsApp   <span class="d">FastAPI · Redis · Google Calendar</span>     <a href="#bot">ver →</a>`,
+  stack:()=>`<span class="a">backend</span>   Python · FastAPI · Pydantic · SQLite · Redis · pytest
+<span class="a">apis</span>      OpenAI · WhatsApp Cloud · Google Calendar · Web Push
+<span class="a">infra</span>     Docker · Caddy · Linux · Git
+<span class="a">frontend</span>  JavaScript · HTML/CSS · PWA`,
+  azure:()=>`<span class="a">[ en preparación ]</span> AZ-900  Azure Fundamentals
+<span class="a">[ en preparación ]</span> AZ-104  Azure Administrator Associate`,
+  contacto:()=>`whatsapp  <a href="${CONTACTO.whatsapp}" target="_blank" rel="noopener">+57 323 313 7404</a>
+github    <a href="${CONTACTO.github}" target="_blank" rel="noopener">github.com/Andres-Sachica</a>`
+  + (CONTACTO.correo?`\ncorreo    <a href="mailto:${CONTACTO.correo}">${CONTACTO.correo}</a>`:"")
+  + (CONTACTO.linkedin?`\nlinkedin  <a href="${CONTACTO.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`:""),
+  github:()=>{window.open(CONTACTO.github,"_blank","noopener");return `<span class="d">abriendo GitHub…</span>`},
+  ls:()=>`proyectos/  stack.txt  azure.txt  contacto.txt`,
+  sudo:()=>`<span class="d">no necesitas sudo para contratarme 😉 → escribe</span> <span class="b">contacto</span>`,
+};
+const hist=[]; let hi=0;
+function ejecutar(raw){
+  const c=raw.trim().toLowerCase(); linea(`<span class="p">~ $</span> ${esc(raw)}`);
+  if(!c) return;
+  hist.push(raw); hi=hist.length;
+  if(c==="clear"){out.innerHTML="";return}
+  const k=c.split(/\s+/)[0], f=CMDS[k]||CMDS[{"projects":"proyectos","contact":"contacto","cd":"ls"}[k]];
+  linea(f?f():`<span class="d">comando no encontrado: ${esc(k)}. Escribe</span> <span class="b">help</span>`);
+}
+tin.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){ejecutar(tin.value);tin.value=""}
+  else if(e.key==="ArrowUp"&&hist.length){hi=Math.max(0,hi-1);tin.value=hist[hi];e.preventDefault()}
+  else if(e.key==="ArrowDown"){hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||""}
+  else if(e.key==="Tab"){e.preventDefault();const m=Object.keys(CMDS).concat("clear").find(k=>k.startsWith(tin.value.toLowerCase()));if(m)tin.value=m}
+});
+term.addEventListener("click",()=>tin.focus({preventScroll:true}));
+document.querySelectorAll("[data-cmd]").forEach(b=>b.addEventListener("click",()=>ejecutar(b.dataset.cmd)));
+/* demo al cargar: escribe "help" */
+(async()=>{
+  linea(`<span class="d">Bienvenido. Esta terminal funciona: escribe un comando o toca uno de abajo.</span>`);
+  const txt="help"; await new Promise(r=>setTimeout(r,700));
+  for(const ch of txt){tin.value+=ch;await new Promise(r=>setTimeout(r,110))}
+  await new Promise(r=>setTimeout(r,250)); ejecutar(tin.value); tin.value="";
+})();
+
+/* ===== paleta ⌘K ===== */
+const palF=document.getElementById("palFondo"), palIn=document.getElementById("palIn"), palL=document.getElementById("palLista");
+const ACC=[
+  {g:"Navegar",t:"Inicio",i:"⌂",f:()=>scrollTo({top:0,behavior:"smooth"})},
+  {g:"Navegar",t:"Caso: Comparador de Turnos",i:"01",f:()=>location.hash="#comparador"},
+  {g:"Navegar",t:"Caso: Bot de citas por WhatsApp",i:"02",f:()=>location.hash="#bot"},
+  {g:"Navegar",t:"Terminal interactiva",i:">_",f:()=>{document.getElementById("terminal").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>tin.focus(),500)}},
+  {g:"Navegar",t:"Contacto",i:"@",f:()=>location.hash="#contacto"},
+  {g:"Acciones",t:"Escribir por WhatsApp",i:"✆",k:"+57 323 313 7404",f:()=>open(CONTACTO.whatsapp,"_blank","noopener")},
+  {g:"Acciones",t:"Abrir GitHub",i:"⌥",k:"Andres-Sachica",f:()=>open(CONTACTO.github,"_blank","noopener")},
+  {g:"Acciones",t:"Ver certificaciones Azure",i:"☁",f:()=>{document.querySelector(".c-azure").scrollIntoView({behavior:"smooth",block:"center"})}},
+];
+let palSel=0, palVis=[];
+function pintar(){
+  const q=palIn.value.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"");
+  palVis=ACC.filter(a=>a.t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"").includes(q));
+  palSel=Math.min(palSel,Math.max(0,palVis.length-1)); let g="",h="";
+  palVis.forEach((a,k)=>{if(a.g!==g){g=a.g;h+=`<div class="grupo">${g}</div>`}h+=`<li data-k="${k}" class="${k===palSel?"sel":""}"><span class="ico">${a.i}</span>${a.t}${a.k?`<small>${a.k}</small>`:""}</li>`});
+  palL.innerHTML=h||`<div class="grupo">sin resultados</div>`;
+}
+const abrir=()=>{palF.classList.add("on");palIn.value="";palSel=0;pintar();setTimeout(()=>palIn.focus(),10)};
+const cerrar=()=>palF.classList.remove("on");
+const correr=k=>{const a=palVis[k];cerrar();a&&a.f()};
+document.getElementById("abrirPal").addEventListener("click",abrir);
+document.querySelectorAll('[data-accion="paleta"]').forEach(b=>b.addEventListener("click",abrir));
+addEventListener("keydown",e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();palF.classList.contains("on")?cerrar():abrir()}
+  else if(e.key==="Escape"){cerrar();lb.classList.remove("on")}
+});
+palIn.addEventListener("input",()=>{palSel=0;pintar()});
+palIn.addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"){palSel=Math.min(palVis.length-1,palSel+1);pintar();e.preventDefault()}
+  else if(e.key==="ArrowUp"){palSel=Math.max(0,palSel-1);pintar();e.preventDefault()}
+  else if(e.key==="Enter")correr(palSel);
+});
+palL.addEventListener("click",e=>{const li=e.target.closest("li");if(li)correr(+li.dataset.k)});
+palF.addEventListener("click",e=>{if(e.target===palF)cerrar()});
+</script>
+</body>
+</html>
