@@ -6,90 +6,154 @@
 <style>
   @page { size: Letter; margin: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1f2937; font-size: 10pt; line-height: 1.36; }
-  .hoja { width: 8.5in; padding: 0.45in 0.55in; }
-  header { border-bottom: 2px solid #1e3a5f; padding-bottom: 12px; margin-bottom: 14px; }
-  h1 { font-size: 24pt; letter-spacing: -0.5px; color: #0f172a; }
-  .rol { font-size: 11.5pt; color: #1e3a5f; font-weight: 600; margin-top: 2px; }
-  .datos { margin-top: 8px; font-size: 9pt; color: #475569; display: flex; flex-wrap: wrap; gap: 4px 16px; }
-  .datos a { color: #475569; text-decoration: none; }
-  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 1.4px; color: #1e3a5f; margin: 11px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #e2e8f0; }
-  p { margin-bottom: 4px; }
-  .item { margin-bottom: 8px; }
-  .cab { display: flex; justify-content: space-between; align-items: baseline; }
-  .cab b { font-size: 10.5pt; color: #0f172a; }
-  .fecha { font-size: 9pt; color: #64748b; white-space: nowrap; }
-  .sub { font-size: 9pt; color: #475569; font-style: italic; margin-bottom: 3px; }
-  ul { padding-left: 15px; }
-  li { margin-bottom: 2px; }
-  .hab { display: grid; grid-template-columns: 120px 1fr; gap: 3px 10px; }
-  .hab b { color: #0f172a; font-weight: 600; }
-  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  :root{
+    --tinta:#14161a; --suave:#4b5059; --tenue:#8b9099; --linea:#d9dbe0; --fondo:#ffffff;
+    --acento:#e8590c; --acento-suave:#fff1e8; --cuadro:#eef0f3;
+    --mono:"SF Mono","Menlo","Consolas",monospace;
+    --sans:"SF Pro Text","Helvetica Neue","Helvetica",Arial,sans-serif;
+  }
+  html,body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body{ font-family:var(--sans); color:var(--tinta); font-size:9.1pt; line-height:1.4; background:var(--fondo); }
+  .hoja{ width:8.5in; height:11in; position:relative; overflow:hidden; padding:0.48in 0.55in 0.4in;
+    background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);
+    background-size:100% 100%,100% 100%; }
+  /* cuadrícula sólo en la cabecera */
+  header{ position:relative; margin:-0.48in -0.55in 0; padding:0.48in 0.55in 16px;
+    background-color:#fafbfc;
+    background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);
+    background-size:14px 14px; border-bottom:1.5px solid var(--tinta); }
+  .hoja{ background-image:none; }
+  .arriba{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .prompt{ font-family:var(--mono); font-size:8pt; color:var(--tenue); margin-bottom:4px; }
+  .prompt b{ color:var(--acento); font-weight:600; }
+  h1{ font-size:30pt; font-weight:800; letter-spacing:-1.2px; line-height:1; }
+  h1 span{ color:var(--acento); }
+  .firma{ margin-top:8px; font-family:var(--mono); font-size:9pt; color:var(--suave); background:#fff; border:1px solid var(--linea); border-left:3px solid var(--acento); padding:5px 9px; display:inline-block; }
+  .firma .k{ color:#7c3aed; } .firma .s{ color:#0f7b4b; } .firma .p{ color:var(--tinta); font-weight:600; }
+  .contacto{ font-family:var(--mono); font-size:7.9pt; line-height:1.7; text-align:right; color:var(--suave); }
+  .contacto a{ color:var(--suave); text-decoration:none; }
+  .contacto i{ font-style:normal; color:var(--acento); }
+
+  /* Filas con etiqueta lateral */
+  .fila{ display:grid; grid-template-columns:1.22in 1fr; gap:0 18px; padding-top:12px; }
+  .etq{ font-family:var(--mono); font-size:7.8pt; color:var(--tenue); padding-top:1px; }
+  .etq b{ display:block; color:var(--tinta); font-size:8.6pt; font-weight:700; letter-spacing:.3px; }
+  .perfil{ font-size:9.6pt; color:#262a31; }
+
+  .metricas{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:9px; }
+  .metricas div{ border:1px solid var(--linea); border-radius:4px; padding:6px 9px; font-family:var(--mono); font-size:7.6pt; color:var(--suave); }
+  .metricas strong{ font-family:var(--sans); font-size:16pt; font-weight:800; color:var(--tinta); display:block; line-height:1.05; letter-spacing:-.5px; }
+  .metricas strong em{ font-style:normal; color:var(--acento); }
+
+  .proyecto{ border-top:1px dashed var(--linea); padding-top:8px; margin-bottom:6px; }
+  .proyecto:first-child{ border-top:0; padding-top:0; }
+  .cab{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .cab h3{ font-size:11.5pt; font-weight:750; letter-spacing:-.2px; }
+  .cab h3 small{ font-family:var(--mono); font-size:7.6pt; font-weight:500; color:var(--acento); background:var(--acento-suave); border-radius:3px; padding:1px 6px; margin-left:6px; vertical-align:2px; }
+  .fecha{ font-family:var(--mono); font-size:7.8pt; color:var(--tenue); white-space:nowrap; }
+  .stack{ font-family:var(--mono); font-size:7.6pt; color:var(--suave); margin:3px 0 5px; }
+  .stack span{ color:var(--tenue); }
+  ul{ list-style:none; }
+  li{ position:relative; padding-left:13px; margin-bottom:3px; }
+  li::before{ content:"▸"; position:absolute; left:0; top:0; color:var(--acento); font-size:8pt; }
+
+  .tabla{ display:grid; grid-template-columns:auto 1fr; gap:4px 14px; }
+  .tabla b{ font-family:var(--mono); font-size:8pt; font-weight:600; color:var(--tinta); padding-top:1.5px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:4px; }
+  .chips i{ font-style:normal; font-family:var(--mono); font-size:7.6pt; border:1px solid var(--linea); border-radius:3px; padding:1px 6px; background:#fff; }
+
+  .dos{ display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
+  .dato b{ display:block; font-weight:700; }
+  .dato span{ font-family:var(--mono); font-size:7.6pt; color:var(--tenue); }
+  .estado{ color:var(--acento) !important; }
+
+  .pie{ position:absolute; left:0.55in; right:0.55in; bottom:0.25in; display:flex; justify-content:space-between; font-family:var(--mono); font-size:7.4pt; color:var(--tenue); border-top:1px solid var(--linea); padding-top:6px; }
+  .pie a{ color:var(--acento); text-decoration:none; }
 </style>
 </head>
 <body>
 <div class="hoja">
   <header>
-    <h1>Andrés Ramírez</h1>
-    <div class="rol">Desarrollador Backend · Python / FastAPI</div>
-    <div class="datos">
-      <span>Bogotá, Colombia</span>
-      <span>+57 323 313 7404</span>
-      <a href="mailto:woncraf@gmail.com">woncraf@gmail.com</a>
-      <a href="https://www.linkedin.com/in/andres-ramirez-662350345">linkedin.com/in/andres-ramirez-662350345</a>
-      <a href="https://github.com/Andres-Sachica">github.com/Andres-Sachica</a>
-      <a href="https://imagenes.loan">imagenes.loan</a>
+    <div class="arriba">
+      <div>
+        <div class="prompt"><b>~</b> $ whoami</div>
+        <h1>Andrés Ramírez<span>.</span></h1>
+        <div class="firma"><span class="k">rol</span> = <span class="s">"Desarrollador Backend"</span> · <span class="k">foco</span> = [<span class="p">Python</span>, <span class="p">APIs</span>, <span class="p">Azure</span>]</div>
+      </div>
+      <div class="contacto">
+        Bogotá, Colombia <i>◆</i><br>
+        +57 323 313 7404 <i>◆</i><br>
+        <a href="mailto:woncraf@gmail.com">woncraf@gmail.com</a> <i>◆</i><br>
+        <a href="https://imagenes.loan">imagenes.loan</a> <i>◆</i><br>
+        <a href="https://github.com/Andres-Sachica">github.com/Andres-Sachica</a> <i>◆</i><br>
+        <a href="https://www.linkedin.com/in/andres-ramirez-662350345">in/andres-ramirez-662350345</a> <i>◆</i>
+      </div>
     </div>
   </header>
 
-  <h2>Perfil</h2>
-  <p>Desarrollador backend y estudiante de Ingeniería de Software en la Universidad Manuela Beltrán. Construyo software de punta a punta: diseño la lógica, escribo las pruebas, integro APIs externas y lo dejo corriendo en producción. He llevado dos productos propios a producción con usuarios reales, integrando IA con revisión humana, WhatsApp Cloud API y Google Calendar. Me preparo para las certificaciones AZ-900 y AZ-104 de Microsoft Azure y busco un equipo donde aportar y seguir aprendiendo de personas con más experiencia.</p>
-
-  <h2>Experiencia en proyectos</h2>
-  <div class="item">
-    <div class="cab"><b>Comparador de Turnos</b><span class="fecha">nov 2026 – dic 2026</span></div>
-    <div class="sub">Producto propio · FastAPI, SQLite, OpenAI, WhatsApp Cloud API, Docker · usuarios reales con plan de pago</div>
-    <ul>
-      <li>Aplicación web (PWA) para personal de salud que trabaja en dos lugares: unifica sus cuadros de turno, calcula horas, noches, festivos de Colombia y detecta cruces.</li>
-      <li>Lectura de cuadros de turno desde foto o PDF con OpenAI y salida en esquema estricto, con revisión humana que marca las casillas dudosas antes de guardar.</li>
-      <li>Recordatorios por WhatsApp la noche anterior mediante plantillas aprobadas por Meta, con registro de cada envío.</li>
-      <li>Panel de administración (accesos, planes, pagos y estadísticas) y notificaciones Web Push.</li>
-      <li>Seguridad y costos: PIN guardados como huella HMAC y límite diario de lecturas con IA por usuario. Lógica de negocio aislada y cubierta con 23 pruebas automáticas.</li>
-      <li>Despliegue en contenedor Docker de solo lectura detrás de Caddy con HTTPS automático, en servidor Linux.</li>
-    </ul>
-  </div>
-  <div class="item">
-    <div class="cab"><b>Bot de citas por WhatsApp</b><span class="fecha">oct 2026 – nov 2026</span></div>
-    <div class="sub">Proyecto para una barbería · FastAPI, Redis, Google Calendar API, WhatsApp Cloud API, OpenAI</div>
-    <ul>
-      <li>Asistente que agenda citas con botones y listas interactivas de WhatsApp (servicio → barbero → día → hora) sobre un calendario de Google por barbero.</li>
-      <li>Respuestas con IA a preguntas libres, paso a una persona cuando el cliente lo pide y recordatorio una hora antes de la cita.</li>
-      <li>Webhook verificado con firma HMAC-SHA256, números guardados como hash y límites de mensajes por minuto y por día.</li>
-      <li>Panel web con permisos por rol: cada barbero ve su agenda y sus chats; el dueño administra el equipo.</li>
-      <li>Simulador local (WhatsApp falso con Redis y Calendar en memoria) y más de 100 pruebas con pytest.</li>
-    </ul>
-  </div>
-
-  <h2>Habilidades técnicas</h2>
-  <div class="hab">
-    <b>Backend</b><span>Python, FastAPI, Pydantic, pytest, SQLite, Redis</span>
-    <b>Integraciones</b><span>OpenAI API, WhatsApp Cloud API (webhooks), Google Calendar API, Web Push</span>
-    <b>Despliegue</b><span>Docker, Caddy, Linux, Git</span>
-    <b>Frontend</b><span>JavaScript, HTML / CSS, PWA</span>
-  </div>
-
-  <div class="dos">
+  <div class="fila">
+    <div class="etq"><b>Perfil</b>// resumen</div>
     <div>
-      <h2>Formación</h2>
-      <div class="cab"><b>Ingeniería de Software</b><span class="fecha">en curso</span></div>
-      <div class="sub">Universidad Manuela Beltrán</div>
-    </div>
-    <div>
-      <h2>Certificaciones</h2>
-      <div class="cab"><b>AZ-900 · Azure Fundamentals</b><span class="fecha">en preparación</span></div>
-      <div class="cab"><b>AZ-104 · Azure Administrator</b><span class="fecha">en preparación</span></div>
+      <p class="perfil">Desarrollo backends en Python y APIs que conectan sistemas y automatizan procesos, listos para producción: probados, seguros y fáciles de mantener. He llevado dos productos de la idea a usuarios reales, integrando IA con revisión humana, WhatsApp Cloud API y Google Calendar. Estudio Ingeniería de Software y me preparo como Administrador de Azure para desplegar y operar en la nube de Microsoft.</p>
+      <div class="metricas">
+        <div><strong>2</strong>productos en producción</div>
+        <div><strong><em>+</em>120</strong>pruebas automáticas</div>
+        <div><strong>4</strong>APIs externas integradas</div>
+      </div>
     </div>
   </div>
+
+  <div class="fila">
+    <div class="etq"><b>Proyectos</b>// experiencia</div>
+    <div>
+      <div class="proyecto">
+        <div class="cab"><h3>Comparador de Turnos<small>producto propio · usuarios de pago</small></h3><span class="fecha">2026.11 → 2026.12</span></div>
+        <div class="stack"><span>stack:</span> FastAPI · SQLite · OpenAI · WhatsApp Cloud API · Docker</div>
+        <ul>
+          <li>Aplicación web (PWA) para personal de salud que trabaja en dos lugares: unifica sus cuadros de turno, calcula horas, noches y festivos de Colombia y detecta cruces.</li>
+          <li>Lectura de cuadros de turno desde foto o PDF con OpenAI y salida en esquema estricto, con revisión humana que marca las casillas dudosas antes de guardar.</li>
+          <li>Recordatorios por WhatsApp la noche anterior con plantillas aprobadas por Meta y registro de cada envío.</li>
+          <li>Panel de administración (accesos, planes, pagos y estadísticas) y notificaciones Web Push.</li>
+          <li>PIN guardados como huella HMAC y límite diario de lecturas con IA por usuario. Lógica de negocio aislada y cubierta con 23 pruebas automáticas.</li>
+          <li>Despliegue en contenedor Docker de solo lectura detrás de Caddy con HTTPS automático, en servidor Linux.</li>
+        </ul>
+      </div>
+      <div class="proyecto">
+        <div class="cab"><h3>Bot de citas por WhatsApp<small>cliente: barbería</small></h3><span class="fecha">2026.10 → 2026.11</span></div>
+        <div class="stack"><span>stack:</span> FastAPI · Redis · Google Calendar API · WhatsApp Cloud API · OpenAI</div>
+        <ul>
+          <li>Asistente que agenda citas con botones y listas interactivas de WhatsApp (servicio → barbero → día → hora) sobre un calendario de Google por barbero.</li>
+          <li>Respuestas con IA a preguntas libres, paso a una persona cuando el cliente lo pide y recordatorio una hora antes de la cita.</li>
+          <li>Webhook verificado con firma HMAC-SHA256, números guardados como hash y límites de mensajes por minuto y por día.</li>
+          <li>Panel web con permisos por rol: cada barbero ve su agenda y sus chats; el dueño administra el equipo.</li>
+          <li>Simulador local (WhatsApp falso con Redis y Calendar en memoria) y más de 100 pruebas con pytest.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="etq"><b>Stack</b>// herramientas</div>
+    <div class="tabla">
+      <b>backend</b><div class="chips"><i>Python</i><i>FastAPI</i><i>Pydantic</i><i>pytest</i><i>SQLite</i><i>Redis</i></div>
+      <b>apis</b><div class="chips"><i>OpenAI API</i><i>WhatsApp Cloud API</i><i>Google Calendar API</i><i>Webhooks</i><i>Web Push</i></div>
+      <b>infra</b><div class="chips"><i>Docker</i><i>Caddy</i><i>Linux</i><i>Git</i></div>
+      <b>frontend</b><div class="chips"><i>JavaScript</i><i>HTML / CSS</i><i>PWA</i></div>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="etq"><b>Formación</b>// estudios</div>
+    <div class="dos">
+      <div class="dato"><b>Ingeniería de Software</b><span>Universidad Manuela Beltrán · en curso</span></div>
+      <div>
+        <div class="dato" style="margin-bottom:5px"><b>AZ-900 · Azure Fundamentals</b><span class="estado">status: en preparación</span></div>
+        <div class="dato"><b>AZ-104 · Azure Administrator</b><span class="estado">status: en preparación</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pie"><span>Andrés Ramírez · Hoja de vida</span><span>casos de estudio → <a href="https://imagenes.loan">imagenes.loan</a></span></div>
 </div>
 </body>
 </html>
