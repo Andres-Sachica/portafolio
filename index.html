@@ -269,6 +269,7 @@ dialog::backdrop{background:rgba(3,4,8,.75);backdrop-filter:blur(6px)}
   section.bloque{padding-top:80px}
   .flota{font-size:12px;padding:8px 10px}.flota .ic{width:28px;height:28px}
 }
+#btnIdioma{font:700 12.5px/1 var(--mono);letter-spacing:.5px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.intro{display:none}}
 </style>
 </head>
@@ -292,6 +293,7 @@ dialog::backdrop{background:rgba(3,4,8,.75);backdrop-filter:blur(6px)}
     <a href="#hago"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Qué hago</span></a>
     <a href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contacto</span></a>
   </nav>
+  <button class="redondo" id="btnIdioma" aria-label="View in English" title="View in English">EN</button>
   <button class="redondo" id="btnTema" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
@@ -579,6 +581,180 @@ const ICONOS = {
   whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.1-.5.12-.12.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08s.9 2.41 1.02 2.58c.12.17 1.76 2.7 4.27 3.78.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>',
   correo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
 };
+/* ===== idioma: español / inglés (detecta el del navegador) ===== */
+const ELEM_EN = {
+  'Desarrollo backends en <b>Python</b> y <b>APIs</b> que conectan sistemas y automatizan procesos, listos para producción: probados, seguros y fáciles de mantener. Ya llevé dos productos de la idea a usuarios reales, y me estoy formando como <b>Administrador de Azure</b> para desplegarlos y operarlos en la nube de Microsoft.':
+  'I build <b>Python</b> backends and <b>APIs</b> that connect systems and automate processes, production-ready: tested, secure and easy to maintain. I\'ve already taken two products from idea to real users, and I\'m training as an <b>Azure Administrator</b> to deploy and run them on Microsoft\'s cloud.',
+  'Soy desarrollador backend y estudiante de <b>Ingeniería de Software</b> en la Universidad Manuela Beltrán. Me apasiona construir software que resuelva problemas reales y funcione de punta a punta: diseño la lógica, escribo las pruebas, integro las APIs externas y lo dejo corriendo en producción.':
+  'I\'m a backend developer and a <b>Software Engineering</b> student at Universidad Manuela Beltrán. I love building software that solves real problems and works end to end: I design the logic, write the tests, integrate external APIs and keep it running in production.',
+  'Hoy sigo creciendo: me preparo para las certificaciones <b>AZ-900</b> y <b>AZ-104</b> de Microsoft Azure y busco un equipo donde aportar lo que ya sé y aprender de personas con más experiencia. Creo que el mejor software se construye en equipo, compartiendo lo que uno sabe y escuchando a quien sabe más.':
+  'Today I keep growing: I\'m preparing for the Microsoft Azure <b>AZ-900</b> and <b>AZ-104</b> certifications and looking for a team where I can contribute what I know and learn from more experienced people. I believe the best software is built as a team, sharing what you know and listening to those who know more.'
+};
+const TXT_EN = {
+  "Bienvenido":"Welcome", "andres.ramirez · portafolio":"andres.ramirez · portfolio",
+  "Inicio":"Home", "Sobre mí":"About me", "Proyectos":"Projects", "Qué hago":"What I do", "Contacto":"Contact",
+  "Abierto a oportunidades · Bogotá":"Open to opportunities · Bogotá", "Hola, soy":"Hi, I'm",
+  "Ver proyectos":"View projects", "Contáctame":"Contact me", "Descargar CV":"Download CV (Spanish)",
+  "encuéntrame en":"find me on", "baja":"scroll",
+  "// 01 · sobre mí":"// 01 · about me",
+  "Así nacieron mis dos proyectos, de necesidades concretas de personal de salud y de una barbería, y llegaron a tener usuarios reales. De ellos me quedó una lección clara: con IA en producción, lo difícil no es llamar al modelo, sino diseñar para cuando se equivoca.":
+    "That's how my two projects were born, from concrete needs of healthcare staff and a barbershop, and both reached real users. They left me with a clear lesson: with AI in production, the hard part isn't calling the model, it's designing for when it gets things wrong.",
+  "Experiencia":"Experience", "Comparador de Turnos":"Shift Comparator",
+  "Producto propio · FastAPI, OpenAI, WhatsApp · usuarios con plan de pago":"Own product · FastAPI, OpenAI, WhatsApp · paying users",
+  "nov – dic 2026":"Nov – Dec 2026", "Bot de citas por WhatsApp":"WhatsApp Booking Bot",
+  "Proyecto para una barbería · FastAPI, Redis, Google Calendar":"Built for a barbershop · FastAPI, Redis, Google Calendar",
+  "oct – nov 2026":"Oct – Nov 2026",
+  "Formación":"Education", "Ingeniería de Software":"Software Engineering", "● en curso":"● in progress",
+  "Certificaciones":"Certifications", "● en preparación":"● in preparation", "Habilidades técnicas":"Technical skills",
+  "// 02 · proyectos":"// 02 · projects", "Mis proyectos":"My projects",
+  "Dos productos que diseñé, programé y puse en producción. Toca uno para ver el caso completo.":"Two products I designed, built and shipped to production. Tap one to see the full case study.",
+  "estuvo en producción · hoy pausado":"was in production · now paused",
+  "Para el personal de salud que trabaja en dos lugares: la IA lee los dos cuadros de turno, la app los junta, detecta los cruces y manda un recordatorio por WhatsApp la noche anterior.":
+    "For healthcare staff who work at two places: AI reads both shift schedules, the app merges them, detects overlaps and sends a WhatsApp reminder the night before.",
+  "pruebas automáticas":"automated tests", "APIs externas":"external APIs", "se instala en el celular":"installs on your phone",
+  "Ver caso de estudio":"View case study", "estuvo en producción · hoy plantilla":"was in production · now a template",
+  "Asistente para barberías: agenda citas con botones (servicio → barbero → día → hora) sobre Google Calendar, responde con IA y cada barbero tiene su propio panel.":
+    "Assistant for barbershops: books appointments with buttons (service → barber → day → time) on Google Calendar, answers with AI, and each barber has their own dashboard.",
+  "firma del webhook":"webhook signature", "dueño y barberos":"owner and barbers",
+  "// 03 · qué hago":"// 03 · what I do", "Qué puedo aportar":"What I bring",
+  "Lo que ya hice en mis proyectos y puedo hacer en tu equipo.":"What I've already done in my projects and can do on your team.",
+  "Backend y APIs":"Backend & APIs",
+  "APIs con FastAPI y Pydantic, lógica de negocio separada de la interfaz y pruebas automáticas con pytest.":"APIs with FastAPI and Pydantic, business logic decoupled from the UI, and automated tests with pytest.",
+  "visto en:":"seen in:", "los dos proyectos":"both projects", "Integraciones":"Integrations",
+  "OpenAI con salida en esquema estricto, WhatsApp Cloud API con webhooks firmados, Google Calendar y notificaciones Web Push.":"OpenAI with strict-schema output, WhatsApp Cloud API with signed webhooks, Google Calendar and Web Push notifications.",
+  "comparador · bot":"shift comparator · bot", "Despliegue y cloud":"Deployment & cloud",
+  "Contenedores Docker en Linux detrás de Caddy con HTTPS automático, respaldos y operación. Ahora sumando Azure.":"Docker containers on Linux behind Caddy with automatic HTTPS, backups and operations. Now adding Azure.",
+  "siguiente paso:":"next step:",
+  "// 04 · contacto":"// 04 · contact", "¿Hablamos?":"Let's talk",
+  "Estoy buscando mi siguiente rol como backend developer. Escríbeme por el medio que prefieras.":"I'm looking for my next role as a backend developer. Reach out however you prefer.",
+  "Correo":"Email",
+  "Backend Developer en Bogotá. Python, FastAPI, integraciones y cloud.":"Backend Developer in Bogotá. Python, FastAPI, integrations and cloud.",
+  "Navegación":"Navigation", "Redes":"Social", "HTML, CSS y JS · sin frameworks ·":"HTML, CSS & JS · no frameworks ·",
+  "// caso de estudio 01":"// case study 01", "// caso de estudio 02":"// case study 02",
+  "Un profesional de la salud que trabaja en dos lugares recibe dos cuadros de turno distintos, en foto o en PDF, y tiene que cruzarlos a mano para saber cuántas horas trabaja, cuántas noches le tocan y si dos turnos se pisan.":
+    "A healthcare worker employed at two places receives two different shift schedules, as photos or PDFs, and has to cross-check them by hand to know how many hours they work, how many night shifts they have and whether two shifts overlap.",
+  "Qué construí":"What I built", "Decisiones técnicas":"Technical decisions", "por qué así":"why this way",
+  "La IA lee el cuadro desde una foto o un PDF":"AI reads the schedule from a photo or a PDF",
+  "Junta los dos lugares en un solo calendario":"Merges both workplaces into a single calendar",
+  "Cuenta horas, noches, festivos de Colombia y cruces":"Counts hours, nights, Colombian holidays and overlaps",
+  "Registra los cambios de turno y su devolución":"Tracks shift swaps and their payback",
+  "Recordatorio por WhatsApp la noche anterior":"WhatsApp reminder the night before",
+  "Panel de administración: accesos, planes, pagos y estadísticas":"Admin dashboard: access, plans, payments and stats",
+  "IA con revisión humana.":"AI with human review.",
+  "El modelo solo lee la fila de la persona y la leyenda, con salida en esquema estricto. Antes de guardar, la app muestra lo que leyó y marca en amarillo las casillas dudosas.":
+    "The model only reads the person's row and the legend, with strict-schema output. Before saving, the app shows what it read and highlights uncertain cells in yellow.",
+  "Lógica pura y probada.":"Pure, tested logic.",
+  "Festivos de Colombia para cualquier año, noches y cruces en un módulo sin interfaz.":"Colombian holidays for any year, nights and overlaps in a UI-free module.",
+  "Sincronización entre dispositivos.":"Cross-device sync.",
+  "Cada estado lleva un número de versión: si dos equipos guardan a la vez, gana el primero y el otro se actualiza.":"Each state carries a version number: if two devices save at the same time, the first one wins and the other refreshes.",
+  "Seguridad y costos.":"Security and costs.",
+  "Los PIN se guardan solo como huella HMAC. Hay un límite de lecturas con IA por usuario y por día.":"PINs are stored only as HMAC fingerprints. AI reads are capped per user per day.",
+  "Recordatorios confiables.":"Reliable reminders.",
+  "Un proceso revisa cada 30 s, envía una plantilla aprobada por Meta y deja registrado cada envío.":"A worker checks every 30 s, sends a Meta-approved template and logs every delivery.",
+  "Despliegue.":"Deployment.",
+  "Contenedor Docker con sistema de archivos de solo lectura, detrás de Caddy con HTTPS automático.":"Docker container with a read-only filesystem, behind Caddy with automatic HTTPS.",
+  "Arquitectura":"Architecture", "Navegador / PWA":"Browser / PWA", "HTTPS automático":"automatic HTTPS",
+  "Docker · solo lectura":"Docker · read-only", "usuarios · turnos":"users · shifts", "lectura de cuadros":"schedule reading",
+  "recordatorios":"reminders", "avisos al admin":"admin alerts",
+  "Capturas reales · datos de prueba · toca para ampliar":"Real screenshots · test data · tap to enlarge",
+  "Agenda y próximo turno":"Agenda and next shift", "Mes con dos lugares":"Month with two workplaces",
+  "Horas, noches, festivos":"Hours, nights, holidays", "Cruce resuelto con un cambio":"Overlap solved with a swap",
+  "Versión de escritorio":"Desktop version", "Resultado":"Outcome", "Qué aprendí":"What I learned",
+  "Estuvo en producción entre noviembre y diciembre de 2026 con usuarios reales y planes de pago. Hoy está pausado para no pagar servidor; el código y un respaldo de los datos se conservan.":
+    "In production from November to December 2026 with real users and paid plans. It's now paused to avoid server costs; the code and a data backup are preserved.",
+  "Con IA en producción, lo difícil no es la llamada al modelo sino diseñar para cuando se equivoca: revisión humana, límites de uso y costos visibles.":
+    "With AI in production, the hard part isn't calling the model but designing for when it gets things wrong: human review, usage limits and visible costs.",
+  "Las barberías agendan por WhatsApp a mano: responden una y otra vez las mismas preguntas de precios, se les cruzan los horarios y los clientes olvidan la cita.":
+    "Barbershops book appointments over WhatsApp by hand: they answer the same pricing questions over and over, schedules clash and clients forget their appointments.",
+  "Agenda con botones y listas interactivas de WhatsApp":"Booking with WhatsApp interactive buttons and lists",
+  "Un calendario de Google por barbero":"One Google Calendar per barber",
+  "Respuestas con IA a preguntas libres":"AI answers to free-form questions",
+  "Paso a una persona cuando el cliente lo pide":"Handoff to a human when the client asks",
+  "Recordatorio una hora antes de la cita":"Reminder one hour before the appointment",
+  "Panel web por barbero, con rol de dueño":"Web dashboard per barber, with an owner role",
+  "Webhook verificado.":"Verified webhook.",
+  "Cada mensaje de Meta se valida con su firma HMAC-SHA256 antes de procesarlo.":"Every message from Meta is validated with its HMAC-SHA256 signature before processing.",
+  "Privacidad y abuso.":"Privacy and abuse.",
+  "Los números se guardan como hash, con límites de mensajes por minuto y por día.":"Phone numbers are stored as hashes, with per-minute and per-day message limits.",
+  "Calendarios sin fricción.":"Frictionless calendars.",
+  "Una cuenta de servicio crea el calendario de cada barbero, sin pedirle su correo.":"A service account creates each barber's calendar without asking for their email.",
+  "Permisos por rol.":"Role-based permissions.",
+  "Cada barbero ve solo su agenda y sus chats; el dueño, además, administra el equipo.":"Each barber sees only their own agenda and chats; the owner also manages the team.",
+  "Simulador local.":"Local simulator.",
+  "WhatsApp falso con Redis y Calendar en memoria, para probar todo sin Meta.":"Fake WhatsApp with Redis and an in-memory Calendar, to test everything without Meta.",
+  "Más de 100 pruebas":"Over 100 tests",
+  "con pytest: flujo de conversación, agenda, webhook y panel.":"with pytest: conversation flow, scheduling, webhook and dashboard.",
+  "Cliente":"Client", "webhook firmado":"signed webhook", "flujo · panel · avisos":"flow · dashboard · alerts",
+  "conversaciones · límites":"conversations · limits", "agenda por barbero":"per-barber agenda",
+  "preguntas libres":"free-form questions", "Panel web":"Web dashboard", "barberos y dueño":"barbers and owner",
+  "Capturas reales del simulador · toca para ampliar":"Real simulator screenshots · tap to enlarge",
+  "Cita confirmada por chat":"Appointment confirmed via chat", "Agenda del barbero (celular)":"Barber's agenda (mobile)",
+  "Panel en escritorio":"Desktop dashboard",
+  "Estuvo en producción entre octubre y noviembre de 2026 con un número de WhatsApp real. Hoy es una plantilla genérica que se adapta a cualquier barbería.":
+    "In production from October to November 2026 with a real WhatsApp number. Today it's a generic template that adapts to any barbershop.",
+  "Un buen flujo con botones resuelve la mayoría de los casos de forma predecible y barata. La IA rinde más como respaldo para lo que no cabe en un botón.":
+    "A good button-based flow handles most cases predictably and cheaply. AI works best as a fallback for whatever doesn't fit in a button.",
+  /* atributos (alt, aria-label, title, placeholder) */
+  "Secciones":"Sections", "Cambiar tema claro u oscuro":"Toggle light or dark theme", "Tema claro / oscuro":"Light / dark theme",
+  "Abrir buscador (⌘K)":"Open search (⌘K)", "Buscar · ⌘K":"Search · ⌘K",
+  "Tres celulares con la app Comparador de Turnos":"Three phones showing the Shift Comparator app",
+  "Panel web del bot de citas":"Booking bot web dashboard", "Cerrar":"Close",
+  "Caso de estudio: Comparador de Turnos":"Case study: Shift Comparator",
+  "Caso de estudio: Bot de citas por WhatsApp":"Case study: WhatsApp Booking Bot",
+  "Agenda":"Agenda", "Mes":"Month", "Resumen":"Summary", "Cruces":"Overlaps", "Escritorio":"Desktop",
+  "Chat con cita confirmada":"Chat with a confirmed appointment", "Agenda del barbero":"Barber's agenda",
+  "Imagen ampliada":"Enlarged image", "Buscador":"Search", "¿A dónde quieres ir?":"Where do you want to go?",
+  "Foto de Andrés Ramírez":"Photo of Andrés Ramírez"
+};
+const META_I18N = {
+  es:{title:document.title, desc:document.querySelector('meta[name="description"]').content,
+      wa:"https://wa.me/573233137404?text=Hola%20Andr%C3%A9s%2C%20vi%20tu%20portafolio"},
+  en:{title:"Andrés Ramírez · Backend Developer",
+      desc:"Andrés Ramírez, backend developer in Bogotá, Colombia. Python, FastAPI, APIs, OpenAI and WhatsApp Cloud API integrations, Docker. Preparing for Azure AZ-900 and AZ-104.",
+      wa:"https://wa.me/573233137404?text=Hi%20Andr%C3%A9s%2C%20I%20saw%20your%20portfolio"}
+};
+const norm1=s=>s.replace(/\s+/g," ").trim();
+const OBJ_I18N=[];  // [aplicar(idioma)]
+(function prepararIdioma(){
+  const zona=[...document.body.querySelectorAll("*")].filter(el=>!el.closest("script,style,svg"));
+  const marcados=new Set();
+  zona.forEach(el=>{
+    const en=ELEM_EN[norm1(el.innerHTML)];
+    if(en){ const es=el.innerHTML; marcados.add(el); OBJ_I18N.push(l=>{el.innerHTML=l==="en"?en:es}); }
+    ["alt","aria-label","title","placeholder"].forEach(at=>{
+      const v=el.getAttribute(at); if(v==null) return; const en=TXT_EN[norm1(v)];
+      if(en) OBJ_I18N.push(l=>el.setAttribute(at,l==="en"?en:v));
+    });
+  });
+  const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;(n=tw.nextNode());){
+    const p=n.parentElement; if(!p||p.closest("script,style")) continue;
+    if([...marcados].some(m=>m.contains(n))) continue;
+    const k=norm1(n.data); const en=TXT_EN[k]; if(!en) continue;
+    const es=n.data, conEn=es.replace(k,en);
+    OBJ_I18N.push(l=>{n.data=l==="en"?conEn:es});
+  }
+})();
+const pref=localStorage.getItem("idioma");
+const navEs=((navigator.languages&&navigator.languages[0])||navigator.language||"es").toLowerCase().startsWith("es");
+let IDIOMA = pref || (navEs?"es":"en");
+function aplicarIdioma(l){
+  IDIOMA=l; document.documentElement.lang=l;
+  OBJ_I18N.forEach(f=>f(l));
+  document.title=META_I18N[l].title;
+  document.querySelector('meta[name="description"]').content=META_I18N[l].desc;
+  CONTACTO.whatsapp=META_I18N[l].wa;
+  document.querySelectorAll('a[data-link="whatsapp"],[data-redes] a[aria-label="whatsapp"]').forEach(a=>a.href=CONTACTO.whatsapp);
+  const b=document.getElementById("btnIdioma");
+  b.textContent=l==="en"?"ES":"EN";
+  b.title=b.ariaLabel=l==="en"?"Ver en español":"View in English";
+}
+const T=(es,en)=>IDIOMA==="en"?en:es;
+aplicarIdioma(IDIOMA);
+document.getElementById("btnIdioma").addEventListener("click",()=>{
+  const l=IDIOMA==="en"?"es":"en"; localStorage.setItem("idioma",l); aplicarIdioma(l);
+});
+
 function hrefDe(k){ const v=CONTACTO[k]; return !v?"":k==="correo"?"mailto:"+v:v; }
 // enlaces con data-link: si falta el dato, se muestran apagados con la etiqueta "falta"
 document.querySelectorAll("[data-link]").forEach(a=>{
@@ -615,18 +791,20 @@ document.getElementById("btnTema").addEventListener("click",()=>{
 
 /* ===== reloj Bogotá ===== */
 const reloj=document.getElementById("reloj");
-function tic(){ reloj.textContent=new Intl.DateTimeFormat("es-CO",{timeZone:"America/Bogota",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date()).replace(/\s/g," "); }
+function tic(){ reloj.textContent=new Intl.DateTimeFormat(IDIOMA==="en"?"en-US":"es-CO",{timeZone:"America/Bogota",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date()).replace(/\s/g," "); }
 tic(); setInterval(tic,10000);
 
 /* ===== texto que se escribe solo ===== */
-const ROLES=["Backend Developer","Python · FastAPI","Diseño de APIs REST","Rumbo a Azure Administrator"];
+const ROLES_I18N={es:["Backend Developer","Python · FastAPI","Diseño de APIs REST","Rumbo a Azure Administrator"],
+  en:["Backend Developer","Python · FastAPI","REST API Design","On the path to Azure Administrator"]};
+const roles=()=>ROLES_I18N[IDIOMA];
 const maq=document.getElementById("maq");
 (async()=>{
   const p=ms=>new Promise(r=>setTimeout(r,ms));
-  if(reducido){maq.textContent=ROLES[0];return}
+  if(reducido){maq.textContent=roles()[0];return}
   await p(sessionStorage.getItem("vistoIntro")?2000:300);
-  for(let i=0;;i=(i+1)%ROLES.length){
-    for(const c of ROLES[i]){maq.textContent+=c;await p(55)}
+  for(let i=0;;i=(i+1)%roles().length){
+    for(const c of roles()[i]){maq.textContent+=c;await p(55)}
     await p(1800);
     while(maq.textContent){maq.textContent=maq.textContent.slice(0,-1);await p(25)}
     await p(300);
@@ -665,25 +843,26 @@ lb.addEventListener("click",()=>lb.close());
 /* ===== buscador ⌘K ===== */
 const palD=document.getElementById("palDlg"), palIn=document.getElementById("palIn"), palL=document.getElementById("palLista");
 const ir=id=>()=>document.getElementById(id).scrollIntoView({behavior:"smooth"});
-const ACC=[
-  {g:"Secciones",t:"Inicio",i:"⌂",f:ir("inicio")},
-  {g:"Secciones",t:"Sobre mí",i:"@",f:ir("sobre")},
-  {g:"Secciones",t:"Proyectos",i:"▦",f:ir("proyectos")},
-  {g:"Secciones",t:"Qué puedo aportar",i:"◇",f:ir("hago")},
-  {g:"Secciones",t:"Contacto",i:"✉",f:ir("contacto")},
-  {g:"Casos de estudio",t:"Comparador de Turnos",i:"01",f:()=>abrirCaso("casoComparador")},
-  {g:"Casos de estudio",t:"Bot de citas por WhatsApp",i:"02",f:()=>abrirCaso("casoBot")},
-  {g:"Acciones",t:"Escribir por WhatsApp",i:"✆",k:"+57 323 313 7404",f:()=>open(CONTACTO.whatsapp,"_blank","noopener")},
-  {g:"Acciones",t:"Abrir GitHub",i:"⌥",k:"Andres-Sachica",f:()=>open(CONTACTO.github,"_blank","noopener")},
-  {g:"Acciones",t:"Cambiar tema claro / oscuro",i:"◐",f:()=>document.getElementById("btnTema").click()},
+const ACC=()=>[
+  {g:T("Secciones","Sections"),t:T("Inicio","Home"),i:"⌂",f:ir("inicio")},
+  {g:T("Secciones","Sections"),t:T("Sobre mí","About me"),i:"@",f:ir("sobre")},
+  {g:T("Secciones","Sections"),t:T("Proyectos","Projects"),i:"▦",f:ir("proyectos")},
+  {g:T("Secciones","Sections"),t:T("Qué puedo aportar","What I bring"),i:"◇",f:ir("hago")},
+  {g:T("Secciones","Sections"),t:T("Contacto","Contact"),i:"✉",f:ir("contacto")},
+  {g:T("Casos de estudio","Case studies"),t:T("Comparador de Turnos","Shift Comparator"),i:"01",f:()=>abrirCaso("casoComparador")},
+  {g:T("Casos de estudio","Case studies"),t:T("Bot de citas por WhatsApp","WhatsApp Booking Bot"),i:"02",f:()=>abrirCaso("casoBot")},
+  {g:T("Acciones","Actions"),t:T("Escribir por WhatsApp","Message on WhatsApp"),i:"✆",k:"+57 323 313 7404",f:()=>open(CONTACTO.whatsapp,"_blank","noopener")},
+  {g:T("Acciones","Actions"),t:T("Abrir GitHub","Open GitHub"),i:"⌥",k:"Andres-Sachica",f:()=>open(CONTACTO.github,"_blank","noopener")},
+  {g:T("Acciones","Actions"),t:T("Cambiar tema claro / oscuro","Toggle light / dark theme"),i:"◐",f:()=>document.getElementById("btnTema").click()},
+  {g:T("Acciones","Actions"),t:T("View in English","Ver en español"),i:"⇄",f:()=>document.getElementById("btnIdioma").click()},
 ];
 let palSel=0, palVis=[];
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"");
 function pintar(){
-  palVis=ACC.filter(a=>norm(a.t).includes(norm(palIn.value)));
+  palVis=ACC().filter(a=>norm(a.t).includes(norm(palIn.value)));
   palSel=Math.min(palSel,Math.max(0,palVis.length-1)); let g="",h="";
   palVis.forEach((a,k)=>{if(a.g!==g){g=a.g;h+=`<div class="grupo">${g}</div>`}h+=`<li data-k="${k}" class="${k===palSel?"sel":""}"><span class="ico">${a.i}</span>${a.t}${a.k?`<small>${a.k}</small>`:""}</li>`});
-  palL.innerHTML=h||`<div class="grupo">sin resultados</div>`;
+  palL.innerHTML=h||`<div class="grupo">${T("sin resultados","no results")}</div>`;
 }
 const abrirPal=()=>{palIn.value="";palSel=0;pintar();palD.showModal();palIn.focus()};
 const correr=k=>{const a=palVis[k];palD.close();a&&a.f()};
