@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Andrés Ramírez · Hoja de vida</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1f2937; font-size: 10pt; line-height: 1.36; }
+  .hoja { width: 8.5in; padding: 0.45in 0.55in; }
+  header { border-bottom: 2px solid #1e3a5f; padding-bottom: 12px; margin-bottom: 14px; }
+  h1 { font-size: 24pt; letter-spacing: -0.5px; color: #0f172a; }
+  .rol { font-size: 11.5pt; color: #1e3a5f; font-weight: 600; margin-top: 2px; }
+  .datos { margin-top: 8px; font-size: 9pt; color: #475569; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .datos a { color: #475569; text-decoration: none; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 1.4px; color: #1e3a5f; margin: 11px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #e2e8f0; }
+  p { margin-bottom: 4px; }
+  .item { margin-bottom: 8px; }
+  .cab { display: flex; justify-content: space-between; align-items: baseline; }
+  .cab b { font-size: 10.5pt; color: #0f172a; }
+  .fecha { font-size: 9pt; color: #64748b; white-space: nowrap; }
+  .sub { font-size: 9pt; color: #475569; font-style: italic; margin-bottom: 3px; }
+  ul { padding-left: 15px; }
+  li { margin-bottom: 2px; }
+  .hab { display: grid; grid-template-columns: 120px 1fr; gap: 3px 10px; }
+  .hab b { color: #0f172a; font-weight: 600; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <h1>Andrés Ramírez</h1>
+    <div class="rol">Desarrollador Backend · Python / FastAPI</div>
+    <div class="datos">
+      <span>Bogotá, Colombia</span>
+      <span>+57 323 313 7404</span>
+      <a href="mailto:woncraf@gmail.com">woncraf@gmail.com</a>
+      <a href="https://www.linkedin.com/in/andres-ramirez-662350345">linkedin.com/in/andres-ramirez-662350345</a>
+      <a href="https://github.com/Andres-Sachica">github.com/Andres-Sachica</a>
+      <a href="https://imagenes.loan">imagenes.loan</a>
+    </div>
+  </header>
+
+  <h2>Perfil</h2>
+  <p>Desarrollador backend y estudiante de Ingeniería de Software en la Universidad Manuela Beltrán. Construyo software de punta a punta: diseño la lógica, escribo las pruebas, integro APIs externas y lo dejo corriendo en producción. He llevado dos productos propios a producción con usuarios reales, integrando IA con revisión humana, WhatsApp Cloud API y Google Calendar. Me preparo para las certificaciones AZ-900 y AZ-104 de Microsoft Azure y busco un equipo donde aportar y seguir aprendiendo de personas con más experiencia.</p>
+
+  <h2>Experiencia en proyectos</h2>
+  <div class="item">
+    <div class="cab"><b>Comparador de Turnos</b><span class="fecha">nov 2026 – dic 2026</span></div>
+    <div class="sub">Producto propio · FastAPI, SQLite, OpenAI, WhatsApp Cloud API, Docker · usuarios reales con plan de pago</div>
+    <ul>
+      <li>Aplicación web (PWA) para personal de salud que trabaja en dos lugares: unifica sus cuadros de turno, calcula horas, noches, festivos de Colombia y detecta cruces.</li>
+      <li>Lectura de cuadros de turno desde foto o PDF con OpenAI y salida en esquema estricto, con revisión humana que marca las casillas dudosas antes de guardar.</li>
+      <li>Recordatorios por WhatsApp la noche anterior mediante plantillas aprobadas por Meta, con registro de cada envío.</li>
+      <li>Panel de administración (accesos, planes, pagos y estadísticas) y notificaciones Web Push.</li>
+      <li>Seguridad y costos: PIN guardados como huella HMAC y límite diario de lecturas con IA por usuario. Lógica de negocio aislada y cubierta con 23 pruebas automáticas.</li>
+      <li>Despliegue en contenedor Docker de solo lectura detrás de Caddy con HTTPS automático, en servidor Linux.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="cab"><b>Bot de citas por WhatsApp</b><span class="fecha">oct 2026 – nov 2026</span></div>
+    <div class="sub">Proyecto para una barbería · FastAPI, Redis, Google Calendar API, WhatsApp Cloud API, OpenAI</div>
+    <ul>
+      <li>Asistente que agenda citas con botones y listas interactivas de WhatsApp (servicio → barbero → día → hora) sobre un calendario de Google por barbero.</li>
+      <li>Respuestas con IA a preguntas libres, paso a una persona cuando el cliente lo pide y recordatorio una hora antes de la cita.</li>
+      <li>Webhook verificado con firma HMAC-SHA256, números guardados como hash y límites de mensajes por minuto y por día.</li>
+      <li>Panel web con permisos por rol: cada barbero ve su agenda y sus chats; el dueño administra el equipo.</li>
+      <li>Simulador local (WhatsApp falso con Redis y Calendar en memoria) y más de 100 pruebas con pytest.</li>
+    </ul>
+  </div>
+
+  <h2>Habilidades técnicas</h2>
+  <div class="hab">
+    <b>Backend</b><span>Python, FastAPI, Pydantic, pytest, SQLite, Redis</span>
+    <b>Integraciones</b><span>OpenAI API, WhatsApp Cloud API (webhooks), Google Calendar API, Web Push</span>
+    <b>Despliegue</b><span>Docker, Caddy, Linux, Git</span>
+    <b>Frontend</b><span>JavaScript, HTML / CSS, PWA</span>
+  </div>
+
+  <div class="dos">
+    <div>
+      <h2>Formación</h2>
+      <div class="cab"><b>Ingeniería de Software</b><span class="fecha">en curso</span></div>
+      <div class="sub">Universidad Manuela Beltrán</div>
+    </div>
+    <div>
+      <h2>Certificaciones</h2>
+      <div class="cab"><b>AZ-900 · Azure Fundamentals</b><span class="fecha">en preparación</span></div>
+      <div class="cab"><b>AZ-104 · Azure Administrator</b><span class="fecha">en preparación</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
